@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Chain Reaction — Abstract Strategy Board Game</title>
+    <meta
+      name="description"
+      content="A minimalist, 60 FPS web clone of Chain Reaction. Play 2-8 player local pass-and-play or challenge the CPU AI."
+    />
+    <meta name="theme-color" content="#0b0d12" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Chain Reaction — Web Strategy Game" />
+    <meta
+      property="og:description"
+      content="Trigger explosive chain reactions to conquer the board. Supports 2-8 players, CPU AI, and custom grids."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud">
+        <div class="hud-left">
+          <div id="turn-indicator" class="turn-pill" aria-live="polite">
+            <span id="turn-dot" class="turn-dot"></span>
+            <span id="turn-label">Player 1</span>
+          </div>
+          <div id="scoreboard" class="scoreboard" aria-label="Player orb counts"></div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-undo" class="icon-btn" title="Undo last move (U)" disabled>
+            Undo
+          </button>
+          <button id="btn-sound" class="icon-btn" title="Toggle Sound" aria-pressed="true">
+            Sound: On
+          </button>
+          <button id="btn-haptics" class="icon-btn" title="Toggle Haptics" aria-pressed="true">
+            Haptics: On
+          </button>
+          <button id="btn-setup" class="primary-btn" title="Game Setup (R)">
+            Setup
+          </button>
+        </div>
+      </header>
+
+      <main id="board-container" class="board-container">
+        <canvas
+          id="game-canvas"
+          tabindex="0"
+          role="grid"
+          aria-label="Chain Reaction game board"
+        ></canvas>
+      </main>
+
+      <!-- Setup / New Game Modal -->
+      <div id="setup-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h1 id="setup-title">Chain Reaction</h1>
+            <button id="btn-close-setup" class="close-btn" aria-label="Close setup">&times;</button>
+          </div>
+
+          <div class="setup-section">
+            <label class="section-label">Game Mode</label>
+            <div class="segmented">
+              <button type="button" class="seg-btn active" data-mode="local">Pass &amp; Play</button>
+              <button type="button" class="seg-btn" data-mode="cpu">Player vs. CPU</button>
+            </div>
+          </div>
+
+          <div class="setup-section" id="cpu-difficulty-row" hidden>
+            <label class="section-label">CPU Difficulty</label>
+            <div class="segmented">
+              <button type="button" class="seg-btn" data-diff="easy">Easy</button>
+              <button type="button" class="seg-btn active" data-diff="medium">Medium</button>
+              <button type="button" class="seg-btn" data-diff="hard">Hard</button>
+            </div>
+          </div>
+
+          <div class="setup-section">
+            <label class="section-label" for="player-count-range">
+              Players: <strong id="player-count-val">2</strong>
+            </label>
+            <input id="player-count-range" type="range" min="2" max="8" value="2" />
+            <div id="player-colors-list" class="player-colors-list"></div>
+          </div>
+
+          <div class="setup-section">
+            <label class="section-label">Grid Size</label>
+            <div class="segmented">
+              <button type="button" class="seg-btn active" data-grid="standard">Standard (9 &times; 6)</button>
+              <button type="button" class="seg-btn" data-grid="hd">HD (15 &times; 10)</button>
+              <button type="button" class="seg-btn" data-grid="custom">Custom</button>
+            </div>
+            <div id="custom-grid-sliders" class="custom-grid-sliders" hidden>
+              <label>
+                Rows: <strong id="rows-val">9</strong>
+                <input id="rows-range" type="range" min="5" max="18" value="9" />
+              </label>
+              <label>
+                Cols: <strong id="cols-val">6</strong>
+                <input id="cols-range" type="range" min="4" max="12" value="6" />
+              </label>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btn-start-game" class="start-btn">Start Game</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Winner Overlay -->
+      <div id="win-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="modal-card win-card">
+          <div id="win-badge" class="win-badge"></div>
+          <h2 id="win-title">Player 1 Wins!</h2>
+          <p id="win-subtitle" class="win-subtitle">Total board domination achieved.</p>
+          <div class="win-actions">
+            <button id="btn-rematch" class="start-btn">Play Again</button>
+            <button id="btn-win-setup" class="icon-btn">Change Setup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

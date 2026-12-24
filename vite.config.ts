@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: './',
+  base: '/chain_reaction_web/',
   css: {
     postcss: {
       plugins: [],
